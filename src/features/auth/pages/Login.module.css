@@ -1,0 +1,155 @@
+/* src/features/auth/pages/Login.module.css */
+
+.container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(145deg, var(--gray-50) 0%, var(--gray-100) 100%);
+}
+
+/* ========== COLUMNA IZQUIERDA (BRANDING) ========== */
+.brandColumn {
+  flex: 1;
+  position: relative;
+  background: url('../../../../../public/tecnica56logo.png') no-repeat center center;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Capa difuminada encima de la imagen */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(137, 21, 71, 0.7); /* primary con opacidad */
+  backdrop-filter: blur(8px);
+  z-index: 1;
+}
+
+.brandContent {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+  padding: 2rem;
+  max-width: 80%;
+}
+
+.projectName {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  letter-spacing: 2px;
+}
+
+.projectTagline {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+  opacity: 0.95;
+}
+
+.brandImage {
+  margin-top: 2rem;
+}
+
+.logo {
+  max-width: 180px;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+}
+
+/* ========== COLUMNA DERECHA (FORMULARIO) ========== */
+.formColumn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.glassCard {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-glass);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 2rem 2rem 2.5rem;
+  width: 100%;
+  max-width: 480px;
+  transition: all 0.3s ease;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--gray-600);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.75rem;
+  color: var(--gray-500);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+  }
+  .brandColumn {
+    min-height: 250px;
+  }
+  .brandContent {
+    max-width: 90%;
+  }
+  .projectName {
+    font-size: 2.5rem;
+  }
+  .projectTagline {
+    font-size: 0.9rem;
+  }
+  .formColumn {
+    padding: 1.5rem;
+  }
+  .glassCard {
+    padding: 1.5rem;
+  }
+  .title {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .brandColumn {
+    min-height: 200px;
+  }
+  .projectName {
+    font-size: 2rem;
+  }
+  .logo {
+    max-width: 120px;
+  }
+  .glassCard {
+    padding: 1.25rem;
+  }
+}

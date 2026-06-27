@@ -1,0 +1,19 @@
+/* SelectField.module.css */
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--gray-700);
+  margin-bottom: 0.25rem;
+}
+
+.errorMessage {
+  font-size: 0.75rem;
+  color: #dc2626;
+}

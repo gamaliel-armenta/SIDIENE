@@ -1,35 +1,73 @@
-# 🏫✨ SIDIENE - Sistema de Digitalización de Incidencias y Expedientes de la Nueva Escuela 
+# React + TypeScript + Vite
 
-[![React](https://img.shields.io/badge/React-18.2-%2361DAFB?logo=react)](https://react.dev/)
-[![Node.js](https://img.shields.io/badge/Node.js-20.x-%23339933?logo=nodedotjs)](https://nodejs.org/)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/CharlyOwo81/SIDIENE)
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-**Un sistema que servirá para modernizar la administración educativa.** Gestión de alumnos, personal, incidencias y más, ¡todo en un solo lugar! 🚀
+Currently, two official plugins are available:
 
----
-# 🌍 Visión del Proyecto
-SIDIENE nace para eliminar los procesos manuales en instituciones educativas, ofreciendo:
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-- **Digitalización completa** de expedientes estudiantiles y laborales.
-- **Automatización** de reportes e incidencias (ej: faltas disciplinarias, accidentes).
-- **Acceso seguro** con roles de usuario (admin, docente, prefectura).
+## React Compiler
 
----
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## 🌟 Características Destacadas
-- **📚 Gestión de Estudiantes**: Registro, actualización y consulta de estudiantes.
-- **👨🏫 Administración de Personal**: Control de docentes y personal administrativo.
-- **🚨 Incidencias**: Creación, consulta y validación de las incidencias escolares (Reportes).
-- **📄 Generación de Reportes**: Exporta a PDF con un clic las incidencias, expedientes y demás formatos necesarios.
+## Expanding the ESLint configuration
 
----
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-## 🛠️ Tecnologías Usadas
-| Frontend               | Backend              | Base de Datos       | Otros                |
-|------------------------|----------------------|---------------------|----------------------|
-| React + TypeScript     | API REST             | MySQL               | Nodemailer           |
-| Vite                   |                      |                     | Framer Motion        |
-| CSS                    |                      |                     |                      |
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
----
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
+
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```

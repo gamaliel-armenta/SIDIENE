@@ -1,0 +1,150 @@
+/* src/features/canalizaciones/styles/Canalizaciones.module.css */
+.pageContainer {
+  padding: 1.5rem;
+}
+.pageTitle {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: var(--gray-800);
+}
+.form, .queryForm {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+.formGrid, .filterGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+.fullWidth {
+  grid-column: span 2;
+}
+.formActions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.searchSection {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+}
+@media (max-width: 768px) {
+  .formGrid, .filterGrid {
+    grid-template-columns: 1fr;
+  }
+  .fullWidth {
+    grid-column: span 1;
+  }
+  .searchSection {
+    flex-direction: column;
+  }
+}
+
+/* ========== ESTADÍSTICAS ========== */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.statCard {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  border-top: 4px solid var(--primary);
+}
+.statValue {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.statLabel {
+  font-size: 0.875rem;
+  color: var(--gray-600);
+}
+.statsRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.sectionCard {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+.sectionCard h3 {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  color: var(--gray-800);
+}
+.priorityBars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.priorityItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+.priorityItem span:first-child {
+  width: 50px;
+}
+.priorityItem span:last-child {
+  width: 30px;
+  text-align: right;
+}
+.barBg {
+  flex: 1;
+  height: 8px;
+  background: var(--gray-200);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.barFill {
+  height: 100%;
+  border-radius: 4px;
+}
+.areaList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.areaList li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--gray-100);
+}
+.recentTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.recentTable th, .recentTable td {
+  padding: 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--gray-100);
+}
+.recentTable th {
+  font-weight: 600;
+  color: var(--gray-700);
+}
+@media (max-width: 768px) {
+  .statsRow {
+    grid-template-columns: 1fr;
+  }
+}

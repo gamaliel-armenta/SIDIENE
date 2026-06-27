@@ -12,6 +12,20 @@ dist
 dist-ssr
 *.local
 
+# .NET Core
+bin/
+obj/
+out/
+packages/
+*.user
+*.suo
+*.cache
+*.tmp
+*.vs/
+*.pidb
+*.userprefs
+*.dbproj.schemaview
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -20,6 +34,8 @@ dist-ssr
 *.suo
 *.ntvs*
 *.njsproj
-*.sln
 *.sw?
-.qodo
+.env
+
+node_modules/
+legacy/
