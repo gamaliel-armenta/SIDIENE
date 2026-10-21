@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/backend/" />
+  <Folder Name="/backend/src/">
+    <Project Path="backend/src/SIDIENE.Api/SIDIENE.Api.csproj" />
+    <Project Path="backend/src/SIDIENE.Application/SIDIENE.Application.csproj" />
+    <Project Path="backend/src/SIDIENE.Domain/SIDIENE.Domain.csproj" />
+    <Project Path="backend/src/SIDIENE.Infrastructure/SIDIENE.Infrastructure.csproj" />
+  </Folder>
+</Solution>

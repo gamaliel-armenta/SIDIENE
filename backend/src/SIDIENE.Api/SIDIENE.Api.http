@@ -1,0 +1,6 @@
+@SIDIENE.Api_HostAddress = http://localhost:5063
+
+GET {{SIDIENE.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
